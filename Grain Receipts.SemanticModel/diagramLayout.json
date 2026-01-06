@@ -1,0 +1,87 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 3036.9821756957635
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 918.44781002986542,
+            "y": 3920.6417373243016
+          },
+          "nodeIndex": "Agtrax BI DateDim",
+          "nodeLineageTag": "f24f2bdb-2ad6-44e8-b8ed-d55bfe22668e",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1243,
+            "y": 3516.882976317308
+          },
+          "nodeIndex": "Grain Receipt Summary",
+          "nodeLineageTag": "93221dd9-358e-4957-a425-4c1cdd35c4d1",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1527,
+            "y": 3516.882976317308
+          },
+          "nodeIndex": "LocationsMaster",
+          "nodeLineageTag": "4bf7914d-2146-4abd-a9ac-9571e4acfce5",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 726.68301694101717,
+            "y": 3489.2602300196163
+          },
+          "nodeIndex": "Measures Table",
+          "nodeLineageTag": "11cdb9d1-dfd5-4ce6-9888-704d5e41904e",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1273.0260367164517,
+            "y": 3990.4405764012963
+          },
+          "nodeIndex": "GrainBalances",
+          "nodeLineageTag": "49940d7e-5f77-4736-ba19-2ee2b8dc73db",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 56.717035545894525,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

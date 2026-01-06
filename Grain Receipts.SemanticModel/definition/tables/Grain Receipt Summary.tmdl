@@ -1,0 +1,114 @@
+table 'Grain Receipt Summary'
+	lineageTag: 93221dd9-358e-4957-a425-4c1cdd35c4d1
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b3900bd-5253-4338-9fed-32157196a7ab
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_RU
+		dataType: string
+		lineageTag: 23448f42-abe9-4a92-9247-9a79d1e3d946
+		summarizeBy: none
+		sourceColumn: CUSTOMER_RU
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Account Name'
+		dataType: string
+		lineageTag: 746448d0-5db3-47ce-bb94-4f6d34e2134e
+		summarizeBy: none
+		sourceColumn: Account Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMMODITY_CODE
+		dataType: string
+		lineageTag: f8fa9d5c-0494-497c-a0cc-fa2b163b5b43
+		summarizeBy: none
+		sourceColumn: COMMODITY_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMMODITY_SCODE
+		dataType: string
+		lineageTag: 168ad080-678e-4d4a-a1ca-58d8a22e080d
+		summarizeBy: none
+		sourceColumn: COMMODITY_SCODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column Crop
+		dataType: string
+		lineageTag: 931300f8-efe6-41d1-94c8-c7b85106504b
+		summarizeBy: none
+		sourceColumn: Crop
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRANCH_NUMBER
+		dataType: int64
+		formatString: 0
+		lineageTag: 9aeade33-0aa2-4806-aba8-c08fefb159b3
+		summarizeBy: none
+		sourceColumn: BRANCH_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column Location
+		dataType: string
+		lineageTag: 3fdcc2ff-8432-40a7-9b35-8ba2e1165a48
+		summarizeBy: none
+		sourceColumn: Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column aggdtl
+		dataType: string
+		lineageTag: 27a7add9-1f07-48db-b16e-5b4a2ff47a73
+		summarizeBy: none
+		sourceColumn: aggdtl
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBS
+		dataType: double
+		lineageTag: 57e31f2f-6c11-4648-b6a1-d50e9ea673cb
+		summarizeBy: sum
+		sourceColumn: LBS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BU
+		dataType: double
+		formatString: #,0.00
+		lineageTag: c3925e56-206b-4d20-9fcf-ad5245ba80f3
+		summarizeBy: sum
+		sourceColumn: BU
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Grain Receipt Summary' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe" = Workspaces{[workspaceId="f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe"]}[Data],
+				    #"8b10c865-e7c8-44f1-b47d-ae56f5bb64d6" = #"f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe"{[dataflowId="8b10c865-e7c8-44f1-b47d-ae56f5bb64d6"]}[Data],
+				    #"Grain Receipt Summary_" = #"8b10c865-e7c8-44f1-b47d-ae56f5bb64d6"{[entity="Grain Receipt Summary",version=""]}[Data],
+				    #"Renamed Columns" = Table.RenameColumns(#"Grain Receipt Summary_",{{"FISCAL_YEAR", "Fiscal Year"}, {"BRANCH_NAME", "Location"}, {"CUSTOMER_NAME_RU", "Account Name"}, {"CROP_NAME", "Crop"}}),
+				    #"Capitalized Each Word" = Table.TransformColumns(#"Renamed Columns",{{"Account Name", Text.Proper, type text}, {"Crop", Text.Proper, type text}, {"Location", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

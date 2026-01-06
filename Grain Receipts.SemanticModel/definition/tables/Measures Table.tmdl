@@ -1,0 +1,188 @@
+table 'Measures Table'
+	lineageTag: 11cdb9d1-dfd5-4ce6-9888-704d5e41904e
+
+	measure Gain/Loss = ('Measures Table'[FY 26]) - ('MEasures Table'[FY 25])
+		lineageTag: 0806b037-b7cd-4d1b-8816-af1369af29fa
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure '3 Year Avg' = [Total Sum] / 3
+		formatString: #,0.00
+		lineageTag: 35f87307-0f1e-4fc9-b780-8b4ab3579c15
+
+	measure 'Customers FY22' = ```
+			
+			CALCULATE(
+			  DISTINCTCOUNT('Grain Receipt Summary'[Account Name]),
+			  'Grain Receipt Summary'[Fiscal Year] = 2022
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 5fc900bc-8133-4a25-b8d2-e1bbf3e54bf5
+
+	measure 'Customers FY23' =
+			
+			CALCULATE(
+			  DISTINCTCOUNT('Grain Receipt Summary'[Account Name]),
+			  'Grain Receipt Summary'[Fiscal Year] = 2023
+			)
+		formatString: 0
+		lineageTag: e37bbaa0-e72d-4a07-89c4-f560226487d3
+
+	measure 'Customers FY24' =
+			
+			CALCULATE(
+			  DISTINCTCOUNT('Grain Receipt Summary'[Account Name]),
+			  'Grain Receipt Summary'[Fiscal Year] = 2024
+			)
+		formatString: 0
+		lineageTag: df78e47d-ac1d-4364-9ad2-0facc7a33d7a
+
+	measure 'Customers FY25' =
+			
+			CALCULATE(
+			  DISTINCTCOUNT('Grain Receipt Summary'[Account Name]),
+			  'Grain Receipt Summary'[Fiscal Year] = 2025
+			)
+		formatString: 0
+		lineageTag: 39adf0d5-f68c-4df1-9c72-7e04cfdc2c5d
+
+	measure 'Customers FY26' =
+			
+			CALCULATE(
+			  DISTINCTCOUNT('Grain Receipt Summary'[Account Name]),
+			  'Grain Receipt Summary'[Fiscal Year] = 2026
+			)
+		formatString: 0
+		lineageTag: 25a9029f-467b-4342-878d-d002e828fb7b
+
+	measure FilteredCustomers =
+			
+			DISTINCTCOUNT('Grain Receipt Summary'[Account Name])
+		formatString: #,0
+		lineageTag: b26256e3-4d62-4a78-8749-39548a8fecbf
+
+	measure 'FY 22' = CALCULATE(SUM('Grain Receipt Summary'[BU]),'Grain Receipt Summary'[Fiscal Year] = 2022)
+		lineageTag: 91113470-7b1b-43a5-8fc1-d9ed2f4b6523
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FY 23' = CALCULATE(SUM('Grain Receipt Summary'[BU]),'Grain Receipt Summary'[Fiscal Year] = 2023)
+		lineageTag: cfebcbba-38fe-46b1-acb1-97b442f7febb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'FY 24' = CALCULATE(SUM('Grain Receipt Summary'[BU]),'Grain Receipt Summary'[Fiscal Year] = 2024)
+		formatString: #,0.00
+		lineageTag: 15d5191a-8112-401e-a079-1643933140c2
+
+	measure 'FY 25' = CALCULATE(SUM('Grain Receipt Summary'[BU]),'Grain Receipt Summary'[Fiscal Year] = 2025)
+		formatString: #,0.00
+		lineageTag: 3e090720-88a2-49c6-bdb1-f76bc133824d
+
+	measure 'FY 26' = CALCULATE(SUM('Grain Receipt Summary'[BU]),'Grain Receipt Summary'[Fiscal Year] = 2026)
+		formatString: #,0.00
+		lineageTag: 448d586c-210a-4b4f-b1f2-93a8dd4f0f69
+
+	measure BushelsAvailableForSale = ```
+			
+			CALCULATE(
+			    SUM(GrainBalances[BU]),
+			    GrainBalances[DPR_POSITION_GROUP] = "Available for Sale"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 004ac2f1-b316-400d-bb7a-3b4f55f7c230
+
+	measure BushelsAvailableForPrice = ```
+			
+			CALCULATE(
+			    SUM(GrainBalances[BU]),
+			    GrainBalances[DPR_POSITION_GROUP] = "Available to Price"
+			)
+			
+			```
+		formatString: 0
+		lineageTag: 44b7b453-7829-47e4-944c-9ad8afde0245
+
+	measure 'Total Sum' = [FY 24] + [FY 25] + [FY 26]
+		formatString: #,0.00
+		lineageTag: 09d548c9-36cf-4dbe-9efd-7ebf544ea71a
+
+	measure BushelsForMap = ```
+			
+			CALCULATE(
+			    SUM(GrainBalances[BU]),
+			    GrainBalances[DPR_POSITION_GROUP] IN { "Available to Price", "Available for Sale" }
+			)
+			
+			```
+		lineageTag: 0a264305-de3c-4e74-99cc-78c9e6844084
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Corn = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Corn")
+		lineageTag: b8389fcd-e4fc-4b10-b61b-fa6db1478c69
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Wheat = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Wheat")
+		lineageTag: eb90c9fa-47cb-4e9b-8270-ee41a4d84888
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ke Corn' = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Ke Corn")
+		lineageTag: 9bfbb2de-13f7-419f-ae61-cf331f3de168
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Barley = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Barley")
+		lineageTag: 408d6141-d8c5-4fed-a3b0-87e87341f5fc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Camelina = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Camelina")
+		lineageTag: 6e6ae57c-5f44-4d1c-9273-23a04b148aaf
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ke Enogen' = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Ke Enogen")
+		lineageTag: 7ff7195e-2225-4cfe-8de6-ae67ad00c363
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Milo = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Milo")
+		lineageTag: cd8d854c-e64f-43d9-8c53-d8cce6b3aeb6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Soft Red Wheat' = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Soft Red Wheat")
+		lineageTag: 45601ee2-02f9-4148-85c0-4ea1c9bcc114
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure Soybeans = CALCULATE(SUM('GrainBalances'[BU]), 'GrainBalances'[CROP_DESC]= "Soybeans")
+		lineageTag: baadfa9e-2c6b-42e0-a374-0ddb9d941be1
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column empty
+		lineageTag: 81c463b1-3a40-46cb-9426-ebbf3e83474a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [empty]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Measures Table' = calculated
+		mode: import
+		source = ```
+				DATATABLE("empty", STRING, {{""}})
+				
+				
+				```
+
+	annotation PBI_Id = eb58fb4bff994b12a524b39058ae00d4
+

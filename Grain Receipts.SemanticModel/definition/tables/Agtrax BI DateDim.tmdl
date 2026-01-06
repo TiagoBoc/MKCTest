@@ -1,0 +1,198 @@
+table 'Agtrax BI DateDim'
+	lineageTag: f24f2bdb-2ad6-44e8-b8ed-d55bfe22668e
+
+	column Date1
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b6a2d771-26c2-46f4-9977-fb8c9da37b9b
+		summarizeBy: none
+		sourceColumn: Date1
+
+		variation Variation
+			isDefault
+			relationship: 5ac80de7-4add-4356-a916-4c9de4e39417
+			defaultHierarchy: LocalDateTable_119a3766-7138-4768-94ee-90c3e12e93e8.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year1
+		dataType: int64
+		formatString: 0
+		lineageTag: 758b9c37-282f-4c22-821c-7428329ee7e1
+		summarizeBy: sum
+		sourceColumn: Year1
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month1
+		dataType: int64
+		formatString: 0
+		lineageTag: 24c09813-ae41-4575-874b-fe34faeb66c6
+		summarizeBy: sum
+		sourceColumn: Month1
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Year'
+		dataType: int64
+		formatString: 0
+		lineageTag: b79b9f94-aa39-4f1b-90fc-a1af304fa10e
+		summarizeBy: none
+		sourceColumn: Fiscal Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: f72d9640-9932-44f0-b41f-1bd947049961
+		summarizeBy: sum
+		sourceColumn: FiscalPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column CropYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 1f92e15b-c1f3-4e94-9af1-4ff85bc1cd8f
+		summarizeBy: sum
+		sourceColumn: CropYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column CropPeriod
+		dataType: int64
+		formatString: 0
+		lineageTag: 7b226610-8a58-4fb3-9dee-81b78b1d1935
+		summarizeBy: sum
+		sourceColumn: CropPeriod
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgTraxDAT
+		dataType: int64
+		formatString: 0
+		lineageTag: 32ea7aff-7440-4687-8e37-5d4fc3731ff0
+		summarizeBy: sum
+		sourceColumn: AgTraxDAT
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalQtr
+		dataType: string
+		lineageTag: 98253284-380c-4853-b4cf-a422e0c35ef2
+		summarizeBy: none
+		sourceColumn: FiscalQtr
+
+		annotation SummarizationSetBy = Automatic
+
+	column CropQtr
+		dataType: string
+		lineageTag: 9fe45924-2cc3-4c1a-bb85-0707db303451
+		summarizeBy: none
+		sourceColumn: CropQtr
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalendarQtr
+		dataType: string
+		lineageTag: 7655452e-b71d-4b7e-b955-7138abf06b61
+		summarizeBy: none
+		sourceColumn: CalendarQtr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Fiscal_Qtr_Yr
+		dataType: string
+		lineageTag: c842f2c2-c70a-4ebc-8ae5-8f8a0e0ea5c3
+		summarizeBy: none
+		sourceColumn: Fiscal_Qtr_Yr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Crop_Qtr_Yr
+		dataType: string
+		lineageTag: 9e0f6e21-c992-44b8-93ea-4494afdf6606
+		summarizeBy: none
+		sourceColumn: Crop_Qtr_Yr
+
+		annotation SummarizationSetBy = Automatic
+
+	column Calendar_Qtr_Yr
+		dataType: string
+		lineageTag: 7649c607-d228-4728-83b6-3eefb9458280
+		summarizeBy: none
+		sourceColumn: Calendar_Qtr_Yr
+
+		annotation SummarizationSetBy = Automatic
+
+	column FiscalMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 20ef9e44-5560-4397-b3c9-00e12300c995
+		summarizeBy: sum
+		sourceColumn: FiscalMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column CropMonth
+		dataType: string
+		lineageTag: ae968222-85d3-4cfe-9daa-f11800a04a1d
+		summarizeBy: none
+		sourceColumn: CropMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column PAHARVESTYEAR
+		dataType: int64
+		formatString: 0
+		lineageTag: b64ea586-8507-4356-9d83-1cc1721110f3
+		summarizeBy: sum
+		sourceColumn: PAHARVESTYEAR
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Calendar Month'
+		dataType: string
+		lineageTag: c5ae0cc2-8dd2-47de-9910-ec1a9b2e717b
+		summarizeBy: none
+		sourceColumn: Calendar Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Fiscal Month'
+		dataType: string
+		lineageTag: efaf9144-5dc3-4dac-aca0-3cf20c84fbf7
+		summarizeBy: none
+		sourceColumn: Fiscal Month
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Crop Month'
+		dataType: string
+		lineageTag: e2e8905e-f302-41b0-8f7a-9074dc696c55
+		summarizeBy: none
+		sourceColumn: Crop Month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Agtrax BI DateDim' = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe" = Workspaces{[workspaceId="f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe"]}[Data],
+				    #"ca05a624-6d51-4089-952a-08addb11ade2" = #"f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe"{[dataflowId="ca05a624-6d51-4089-952a-08addb11ade2"]}[Data],
+				    #"Agtrax BI DateDim_" = #"ca05a624-6d51-4089-952a-08addb11ade2"{[entity="Agtrax BI DateDim",version=""]}[Data],
+				    #"Filtered Rows" = Table.SelectRows(#"Agtrax BI DateDim_", each [Date1] >= #date(2022, 1, 1)),
+				    #"Renamed Columns" = Table.RenameColumns(#"Filtered Rows",{{"FiscalYear", "Fiscal Year"}})
+				in
+				    #"Renamed Columns"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

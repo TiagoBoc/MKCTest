@@ -1,0 +1,17 @@
+relationship 5ac80de7-4add-4356-a916-4c9de4e39417
+	joinOnDateBehavior: datePartOnly
+	fromColumn: 'Agtrax BI DateDim'.Date1
+	toColumn: LocalDateTable_119a3766-7138-4768-94ee-90c3e12e93e8.Date
+
+relationship 57730486-191e-61c5-5c55-05242775f1bd
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Grain Receipt Summary'.'Fiscal Year'
+	toColumn: 'Agtrax BI DateDim'.'Fiscal Year'
+
+relationship a6ccde1d-1567-2138-e68a-b7bdd93265c9
+	crossFilteringBehavior: bothDirections
+	toCardinality: many
+	fromColumn: 'Grain Receipt Summary'.BRANCH_NUMBER
+	toColumn: LocationsMaster.'Agtrax Code'
+

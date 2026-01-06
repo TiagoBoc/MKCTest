@@ -1,0 +1,24 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Agtrax BI DateDim","Grain Receipt Summary","LocationsMaster","GrainBalances"]
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table DateTableTemplate_0b8b7589-60e4-4c87-89ee-75a8082c8371
+ref table 'Agtrax BI DateDim'
+ref table LocalDateTable_119a3766-7138-4768-94ee-90c3e12e93e8
+ref table 'Grain Receipt Summary'
+ref table LocationsMaster
+ref table 'Measures Table'
+ref table GrainBalances
+
+ref cultureInfo en-US
+

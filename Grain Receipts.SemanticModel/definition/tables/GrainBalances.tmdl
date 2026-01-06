@@ -1,0 +1,114 @@
+table GrainBalances
+	lineageTag: 49940d7e-5f77-4736-ba19-2ee2b8dc73db
+
+	column CUSTOMER
+		dataType: string
+		lineageTag: a2fd3102-e7b7-4d7c-bb95-d3baaa48a777
+		summarizeBy: none
+		sourceColumn: CUSTOMER
+
+		annotation SummarizationSetBy = Automatic
+
+	column CUSTOMER_NAME
+		dataType: string
+		lineageTag: 397bde0f-56fd-42a8-961d-d7b1f6b2b93d
+		summarizeBy: none
+		sourceColumn: CUSTOMER_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMMODITY_CODE
+		dataType: string
+		lineageTag: 2cd0e5c5-4f6d-460f-b921-8829fb7f9c83
+		summarizeBy: none
+		sourceColumn: COMMODITY_CODE
+
+		annotation SummarizationSetBy = Automatic
+
+	column COMMODITY_DESC
+		dataType: string
+		lineageTag: 852d97aa-e63e-4567-a995-59abc2734d05
+		summarizeBy: none
+		sourceColumn: COMMODITY_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRANCH_NUMBER
+		dataType: int64
+		formatString: 0
+		lineageTag: 73f14af4-2430-49f3-b389-1802fa3e3b42
+		summarizeBy: sum
+		sourceColumn: BRANCH_NUMBER
+
+		annotation SummarizationSetBy = Automatic
+
+	column BRANCH_NAME
+		dataType: string
+		lineageTag: 02e1d287-2f53-4beb-805c-43e74790d05c
+		summarizeBy: none
+		sourceColumn: BRANCH_NAME
+
+		annotation SummarizationSetBy = Automatic
+
+	column DPR_POSITION
+		dataType: int64
+		formatString: 0
+		lineageTag: 814b9c4f-c1bf-492c-858c-38a6dd115b3e
+		summarizeBy: sum
+		sourceColumn: DPR_POSITION
+
+		annotation SummarizationSetBy = Automatic
+
+	column DPR_POSITION_GROUP
+		dataType: string
+		lineageTag: 7d0c1b55-cb93-4ba8-9256-10af89d2e081
+		summarizeBy: none
+		sourceColumn: DPR_POSITION_GROUP
+
+		annotation SummarizationSetBy = Automatic
+
+	column CROP_DESC
+		dataType: string
+		lineageTag: 395febc4-8b63-4dc6-b8f1-bb2ea19e7e28
+		summarizeBy: none
+		sourceColumn: CROP_DESC
+
+		annotation SummarizationSetBy = Automatic
+
+	column LBS
+		dataType: double
+		lineageTag: 1c0d0f6a-7818-465e-b067-edb72d63c6d4
+		summarizeBy: sum
+		sourceColumn: LBS
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BU
+		dataType: double
+		lineageTag: 565ecd0d-5b21-444c-84d5-c3d7bca973a7
+		summarizeBy: sum
+		sourceColumn: BU
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition GrainBalances = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe" = Workspaces{[workspaceId="f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe"]}[Data],
+				    #"8b10c865-e7c8-44f1-b47d-ae56f5bb64d6" = #"f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe"{[dataflowId="8b10c865-e7c8-44f1-b47d-ae56f5bb64d6"]}[Data],
+				    GrainBalances_ = #"8b10c865-e7c8-44f1-b47d-ae56f5bb64d6"{[entity="GrainBalances",version=""]}[Data],
+				    #"Capitalized Each Word" = Table.TransformColumns(GrainBalances_,{{"CUSTOMER_NAME", Text.Proper, type text}, {"COMMODITY_DESC", Text.Proper, type text}, {"BRANCH_NAME", Text.Proper, type text}, {"CROP_DESC", Text.Proper, type text}})
+				in
+				    #"Capitalized Each Word"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

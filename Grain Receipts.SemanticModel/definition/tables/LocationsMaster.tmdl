@@ -1,0 +1,187 @@
+table LocationsMaster
+	lineageTag: 4bf7914d-2146-4abd-a9ac-9571e4acfce5
+
+	column General_Name
+		dataType: string
+		lineageTag: 9bbf6572-90a8-4d60-b080-ed183f3e5daf
+		summarizeBy: none
+		sourceColumn: General_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pod
+		dataType: string
+		lineageTag: 3a4105c2-afc9-4e67-bef8-f21d9b9bd91b
+		summarizeBy: none
+		sourceColumn: Pod
+
+		annotation SummarizationSetBy = Automatic
+
+	column Company
+		dataType: string
+		lineageTag: 7d4609ca-3ce7-434e-8688-c81016cf4649
+		summarizeBy: none
+		sourceColumn: Company
+
+		annotation SummarizationSetBy = Automatic
+
+	column Type
+		dataType: string
+		lineageTag: 8599bae3-88b7-4eb5-86d8-57d2b1d4e7c7
+		summarizeBy: none
+		sourceColumn: Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Seasonal
+		dataType: string
+		lineageTag: b6b9d7c5-ef4a-44ab-90c0-e3bc5309869c
+		summarizeBy: none
+		sourceColumn: Seasonal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Address
+		dataType: string
+		lineageTag: 0fa99cc7-a4d7-451c-93c9-d749ee28af60
+		summarizeBy: none
+		sourceColumn: Address
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 95352cfe-bd3c-41e0-80cf-6e4f83292c80
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: 09407ab8-c51e-4ec8-95c8-7a067e55ecce
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Zip Code'
+		dataType: double
+		lineageTag: c703fb2a-b01d-4e20-999f-fb3167cc8b60
+		summarizeBy: count
+		sourceColumn: Zip Code
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Latitude
+		dataType: double
+		lineageTag: 8c4068d5-c6f6-4230-8d61-1c8275c1f8d0
+		summarizeBy: none
+		sourceColumn: Latitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Longitude
+		dataType: double
+		lineageTag: c4ca7f6e-87c1-46d3-ad96-b60a2964d7fb
+		summarizeBy: none
+		sourceColumn: Longitude
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'OT Location'
+		dataType: string
+		lineageTag: 28452363-ed30-4e07-966d-e6ec94ff3350
+		summarizeBy: none
+		sourceColumn: OT Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Name in GP'
+		dataType: string
+		lineageTag: bf476bb2-f343-4426-bd5b-4e23186fc23d
+		summarizeBy: none
+		sourceColumn: Name in GP
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'GP Code'
+		dataType: double
+		lineageTag: 5d0535c9-8040-44f1-be59-c1c2146446e9
+		summarizeBy: count
+		sourceColumn: GP Code
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Name in Agtrax'
+		dataType: string
+		lineageTag: e460a145-fbaa-480e-8ce3-c8c8e5e603ec
+		summarizeBy: none
+		sourceColumn: Name in Agtrax
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Agtrax Code'
+		dataType: double
+		lineageTag: 34e61a87-83cc-40ca-a1d6-d0a087b817f1
+		summarizeBy: none
+		sourceColumn: Agtrax Code
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Name in Elevate'
+		dataType: string
+		lineageTag: 46257f24-0a4a-49e9-b041-5a06925ee68a
+		summarizeBy: none
+		sourceColumn: Name in Elevate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Status
+		dataType: string
+		lineageTag: 5c12b3f0-78c3-4801-b061-ded83459e212
+		summarizeBy: none
+		sourceColumn: Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column GLN
+		dataType: double
+		lineageTag: f28eec44-a7df-4a5a-9906-f8ce20d07861
+		summarizeBy: sum
+		sourceColumn: GLN
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition LocationsMaster = m
+		mode: import
+		source =
+				let
+				    Source = PowerPlatform.Dataflows(null),
+				    Workspaces = Source{[Id="Workspaces"]}[Data],
+				    #"f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe" = Workspaces{[workspaceId="f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe"]}[Data],
+				    #"6a40dd86-067b-48fd-9e96-a92748c5569a" = #"f5c6218e-9b50-4e8b-87fc-7d5f7d56dabe"{[dataflowId="6a40dd86-067b-48fd-9e96-a92748c5569a"]}[Data],
+				    LocationsMaster_ = #"6a40dd86-067b-48fd-9e96-a92748c5569a"{[entity="LocationsMaster",version=""]}[Data],
+				    #"Split Column by Delimiter" = Table.SplitColumn(LocationsMaster_, "Latitude & Longitude", Splitter.SplitTextByDelimiter(",", QuoteStyle.Csv), {"Latitude & Longitude.1", "Latitude & Longitude.2"}),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Split Column by Delimiter",{{"Latitude & Longitude.1", type number}, {"Latitude & Longitude.2", type number}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"Latitude & Longitude.1", "Latitude"}, {"Latitude & Longitude.2", "Longitude"}}),
+				    #"Changed Type1" = Table.TransformColumnTypes(#"Renamed Columns",{{"Latitude", type number}, {"Longitude", type number}})
+				in
+				    #"Changed Type1"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

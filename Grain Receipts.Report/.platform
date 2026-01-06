@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Grain Receipts"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "021286bc-0a53-46c9-915c-4843adb4a843"
+  }
+}
